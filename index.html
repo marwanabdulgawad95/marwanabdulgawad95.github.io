@@ -317,8 +317,8 @@ button.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background
   <div class="wrap">
     <div>
       <div class="eyebrow reveal">Project &amp; Program Manager · Events, Exhibitions, SaaS &amp; Startups</div>
-<h1 class="wipe">Your launch date is fixed. <em>I make sure everything else is ready for it.</em></h1>
-<p class="lede reveal">You have a hard deadline, a budget that can't move and dozens of vendors and stakeholders to line up. I take that off your plate and deliver it. For nine years I've done this across arts and culture, SaaS and startup programs in Egypt and Saudi Arabia, delivering 30+ programs, reaching 40,000+ visitors, managing $1M+ in budgets and taking 60+ startups through incubation.</p>
+      <h1 class="wipe">Your launch date is fixed. <em>I make sure everything else is ready for it.</em></h1>
+      <p class="lede reveal">You have a hard deadline, a budget that can't move and dozens of vendors and stakeholders to line up. I take that off your plate and deliver it. For nine years I've done this across arts and culture, SaaS and startup programs in Egypt and Saudi Arabia, delivering 30+ programs, reaching 40,000+ visitors, managing $1M+ in budgets and taking 60+ startups through incubation.</p>
       <div class="cta reveal">
         <a class="btn solid" href="https://calendly.com/marwanabdulgawad/30min" target="_blank" rel="noopener">Book a 30-min call</a>
         <a class="btn ghost" href="#work">See selected work</a>
@@ -341,12 +341,12 @@ button.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background
   <div class="wrap">
     <div class="sec-head reveal"><div class="num">02 · By the numbers</div><h2>Nine years of keeping promises.</h2></div>
     <div class="stats reveal">
-      <div class="stat"><b data-n="9" data-suf=" yrs">9 years</b><small>Delivering projects across arts &amp; culture, SaaS, telecom and startup incubation programs</small></div>
-      <div class="stat"><b data-n="40" data-suf="K+">50K+</b><small>Visitors and attendees reached across the exhibitions and summits I delivered</small></div>
-      <div class="stat"><b data-n="2" data-pre="$" data-suf="M+">$2M+</b><small>Event and exhibition budgets managed</small></div>
-      <div class="stat"><b data-n="40" data-suf="+">30+</b><small>Events, exhibitions and programs delivered end to end</small></div>
-      <div class="stat"><b data-n="100+" data-suf="+">200+</b><small>Partners, vendors and stakeholders coordinated</small></div>
-      <div class="stat"><b data-n="60+" data-suf="+">100+</b><small>Startups taken through incubation and acceleration programs</small></div>
+      <div class="stat"><b data-n="9" data-suf=" yrs">9 yrs</b><small>Delivering projects across arts &amp; culture, SaaS, telecom and startup programs</small></div>
+      <div class="stat"><b data-n="40" data-suf="K+">40K+</b><small>Visitors and attendees reached across the exhibitions and summits I delivered</small></div>
+      <div class="stat"><b data-n="1" data-pre="$" data-suf="M+">$1M+</b><small>Event and exhibition budgets managed</small></div>
+      <div class="stat"><b data-n="30" data-suf="+">30+</b><small>Events, exhibitions and programs delivered end to end</small></div>
+      <div class="stat"><b data-n="100" data-suf="+">100+</b><small>Partners, vendors and stakeholders coordinated</small></div>
+      <div class="stat"><b data-n="60" data-suf="+">60+</b><small>Startups taken through incubation and acceleration programs</small></div>
     </div>
   </div>
 </section>
@@ -729,7 +729,7 @@ button.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background
       </button>
       <div class="cert prog reveal">
         <span class="shot pmp"><span class="ring">PMP</span><span class="st">In progress</span></span>
-        <span class="meta"><span class="t">Project Management Professional (PMP)</span><span class="sub">PMI · 26 of the 35 required contact hours completed</span></span>
+        <span class="meta"><span class="t">Project Management Professional (PMP)</span><span class="sub">PMI · 12.5 of the 35 required contact hours completed</span></span>
       </div>
     </div>
   </div>
@@ -743,13 +743,18 @@ button.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background
     <p>Bring me the project that needs an owner. I will scope it, build the plan, run the vendors and stakeholders, and deliver it on time and on budget. Full-time role, contract or a single launch, based in Egypt and ready to relocate or travel wherever the work is.</p>
     <div class="cta">
       <a class="btn solid" href="https://calendly.com/marwanabdulgawad/30min" target="_blank" rel="noopener">Book a 30-min call</a>
-      <a class="btn ghost" href="mailto:marwanabdulgawad95@gmail.com">Email me</a>
+      <button type="button" class="btn ghost" id="showEmail" aria-expanded="false" aria-controls="emailOut">Email me</button>
       <button type="button" class="btn ghost" id="showPhone" aria-expanded="false" aria-controls="phoneOut">Show phone number</button>
       <a class="btn ghost" href="https://www.linkedin.com/in/marwan-abdulgawad/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="reach">
+      <div class="phone-out" id="emailOut" aria-live="polite">
+        <a href="mailto:marwanabdulgawad95@gmail.com">marwanabdulgawad95@gmail.com</a>
+        <a class="btn ghost small" style="color:inherit;border-color:currentColor" href="mailto:marwanabdulgawad95@gmail.com?subject=Hello%20Marwan">Send email</a>
+        <a class="btn ghost small" style="color:inherit;border-color:currentColor" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marwanabdulgawad95@gmail.com&amp;su=Hello%20Marwan" target="_blank" rel="noopener">Open in Gmail ↗</a>
+        <button type="button" class="btn ghost small" style="color:inherit;border-color:currentColor" id="copyEmail">Copy</button>
+      </div>
       <div class="phone-out" id="phoneOut" aria-live="polite"></div>
-      <div style="font-size:14px;opacity:.85">marwanabdulgawad95@gmail.com</div>
     </div>
   </div>
 </section>
@@ -782,6 +787,13 @@ const links=[...dots.querySelectorAll('a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 slides.forEach(sl=>so.observe(sl));
 
+
+// email reveal: mail app, Gmail, or copy
+(function(){const b=document.getElementById('showEmail'),o=document.getElementById('emailOut'),c=document.getElementById('copyEmail');if(!b)return;
+b.addEventListener('click',()=>{o.classList.add('on');b.setAttribute('aria-expanded','true');});
+if(c)c.addEventListener('click',()=>{const t='marwanabdulgawad95@gmail.com';const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1800)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{fallback()})}else fallback();
+function fallback(){const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}i.remove()}});})();
 // phone reveal (number assembled on click, not in page source)
 (function(){const b=document.getElementById('showPhone'),o=document.getElementById('phoneOut');if(!b)return;b.addEventListener('click',()=>{const d=['20','114','255','1184'];o.innerHTML='<a href="tel:+'+d.join('')+'">+'+d.join(' ')+'</a><a class="btn ghost small" style="color:inherit;border-color:currentColor" href="https://wa.me/'+d.join('')+'" target="_blank" rel="noopener">WhatsApp ↗</a>';o.classList.add('on');b.setAttribute('aria-expanded','true');b.textContent='Phone number';});})();
 // scroll effects: progress bar, parallax, timeline
@@ -870,9 +882,12 @@ slides.forEach(sl=>so.observe(sl));
     var clicked={};
     document.addEventListener('click',function(ev){
       try{
-        var a=ev.target.closest('a[href],button.cert,#showPhone');if(!a)return;
+        var a=ev.target.closest('a[href],button.cert,#showPhone,#showEmail,#copyEmail');if(!a)return;
         var h=a.getAttribute('href')||'',what='';
         if(a.matches('#showPhone'))what='Revealed your phone number';
+        else if(a.matches('#showEmail'))what='Opened your email options';
+        else if(a.matches('#copyEmail'))what='Copied your email address';
+        else if(/mail\.google\.com/i.test(h))what='Started an email to you in Gmail';
         else if(a.matches('button.cert'))what='Viewed a certificate';
         else if(/^mailto:/i.test(h))what='Clicked your email';
         else if(/^tel:/i.test(h))what='Clicked your phone number';
