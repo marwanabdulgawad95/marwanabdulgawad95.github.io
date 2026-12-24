@@ -287,6 +287,12 @@ footer{background:var(--accent-2);color:color-mix(in srgb,var(--bg) 75%,transpar
 .phone-out{display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:18px;font-weight:700}
 .phone-out.on{display:flex}
 .phone-out a{text-decoration:none}
+.hv{display:none;margin:14px auto 0;max-width:340px;text-align:center}
+.hv.on{display:block}
+.hv p{font-size:14px;margin:0 0 8px;opacity:.85}
+.hv-btn{position:relative;overflow:hidden;width:100%;padding:12px 16px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.hv-btn i{position:absolute;top:0;left:0;bottom:0;width:0;background:currentColor;opacity:.18}
+.hv-btn span{position:relative}
 .btn.small{padding:8px 16px;font-size:13px}
 button.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:none}
 .contact button.btn.ghost{color:var(--bg);border-color:var(--bg)}
@@ -748,11 +754,10 @@ button.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background
       <a class="btn ghost" href="https://www.linkedin.com/in/marwan-abdulgawad/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="reach">
-      <div class="phone-out" id="emailOut" aria-live="polite">
-        <a href="mailto:marwanabdulgawad95@gmail.com">marwanabdulgawad95@gmail.com</a>
-        <a class="btn ghost small" style="color:inherit;border-color:currentColor" href="mailto:marwanabdulgawad95@gmail.com?subject=Hello%20Marwan">Send email</a>
-        <a class="btn ghost small" style="color:inherit;border-color:currentColor" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=marwanabdulgawad95@gmail.com&amp;su=Hello%20Marwan" target="_blank" rel="noopener">Open in Gmail ↗</a>
-        <button type="button" class="btn ghost small" style="color:inherit;border-color:currentColor" id="copyEmail">Copy</button>
+      <div class="phone-out" id="emailOut" aria-live="polite"></div>
+      <div class="hv" id="hv" role="group" aria-label="Human check">
+        <p>Quick check: press and hold the button to confirm you're human.</p>
+        <button type="button" class="hv-btn" id="hvBtn"><i></i><span>Press and hold</span></button>
       </div>
       <div class="phone-out" id="phoneOut" aria-live="polite"></div>
     </div>
@@ -788,14 +793,29 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.
 slides.forEach(sl=>so.observe(sl));
 
 
-// email reveal: mail app, Gmail, or copy
-(function(){const b=document.getElementById('showEmail'),o=document.getElementById('emailOut'),c=document.getElementById('copyEmail');if(!b)return;
-b.addEventListener('click',()=>{o.classList.add('on');b.setAttribute('aria-expanded','true');});
-if(c)c.addEventListener('click',()=>{const t='marwanabdulgawad95@gmail.com';const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1800)};
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>{fallback()})}else fallback();
-function fallback(){const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}i.remove()}});})();
-// phone reveal (number assembled on click, not in page source)
-(function(){const b=document.getElementById('showPhone'),o=document.getElementById('phoneOut');if(!b)return;b.addEventListener('click',()=>{const d=['20','114','255','1184'];o.innerHTML='<a href="tel:+'+d.join('')+'">+'+d.join(' ')+'</a><a class="btn ghost small" style="color:inherit;border-color:currentColor" href="https://wa.me/'+d.join('')+'" target="_blank" rel="noopener">WhatsApp ↗</a>';o.classList.add('on');b.setAttribute('aria-expanded','true');b.textContent='Phone number';});})();
+// human check (press and hold) before showing email or phone
+(function(){
+const hv=document.getElementById('hv'),hb=document.getElementById('hvBtn'),eb=document.getElementById('showEmail'),pb=document.getElementById('showPhone'),eo=document.getElementById('emailOut'),po=document.getElementById('phoneOut');
+if(!hv||!hb||!eb||!pb)return;
+const bar=hb.querySelector('i'),HOLD=1200,btn='class="btn ghost small" style="color:inherit;border-color:currentColor"';
+let ok=false,pending=null,t0=0,raf=0;
+function showEmail(){const e=['marwanabdulgawad95','gmail.com'].join('@');
+eo.innerHTML='<a href="mailto:'+e+'">'+e+'</a><a '+btn+' href="mailto:'+e+'?subject=Hello%20Marwan">Send email</a><a '+btn+' href="https://mail.google.com/mail/?view=cm&fs=1&to='+e+'&su=Hello%20Marwan" target="_blank" rel="noopener">Open in Gmail ↗</a><button type="button" '+btn+' id="copyEmail">Copy</button>';
+eo.classList.add('on');eb.setAttribute('aria-expanded','true');
+const c=document.getElementById('copyEmail');c.addEventListener('click',()=>{const done=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(done,fb)}else fb();function fb(){const i=document.createElement('input');i.value=e;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(x){}i.remove()}});}
+function showPhone(){const d=['20','114','255','1184'];po.innerHTML='<a href="tel:+'+d.join('')+'">+'+d.join(' ')+'</a><a '+btn+' href="https://wa.me/'+d.join('')+'" target="_blank" rel="noopener">WhatsApp ↗</a>';po.classList.add('on');pb.setAttribute('aria-expanded','true');pb.textContent='Phone number';}
+function ask(fn,e){if(!e.isTrusted)return;if(ok){fn();return}pending=fn;hv.classList.add('on');hb.focus({preventScroll:true});}
+eb.addEventListener('click',e=>ask(showEmail,e));pb.addEventListener('click',e=>ask(showPhone,e));
+function reset(){cancelAnimationFrame(raf);t0=0;bar.style.width='0';}
+function step(t){if(!t0)t0=t;const k=Math.min((t-t0)/HOLD,1);bar.style.width=(k*100)+'%';if(k<1){raf=requestAnimationFrame(step);return}
+ok=true;hv.classList.remove('on');reset();if(pending){pending();pending=null}}
+function start(e){if(!e.isTrusted||ok)return;e.preventDefault();reset();raf=requestAnimationFrame(step);}
+hb.addEventListener('pointerdown',start);
+['pointerup','pointerleave','pointercancel'].forEach(n=>hb.addEventListener(n,()=>{if(!ok)reset()}));
+hb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
+hb.addEventListener('keyup',()=>{if(!ok)reset()});
+hb.addEventListener('contextmenu',e=>e.preventDefault());
+})();
 // scroll effects: progress bar, parallax, timeline
 (function(){
   const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
