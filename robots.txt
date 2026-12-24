@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marwanabdulgawad95.github.io/sitemap.xml
